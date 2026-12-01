@@ -16,6 +16,14 @@
 
 Click a picture to watch the full run (with sound 🔊).
 
+
+https://github.com/user-attachments/assets/01b3f61f-cf66-4047-982a-133af6895fe5
+
+
+https://github.com/user-attachments/assets/08b06c8f-bc28-442b-8333-a4518791761a
+
+
+
 | Front view — a hand starts the run | Side view — the ball inside the tower |
 |:---:|:---:|
 | <a href="media/videos/run-front.mp4"><img src="media/run-front-poster.jpg" width="300" alt="Watch the full run, front view"></a> | <a href="media/videos/run-side.mp4"><img src="media/run-side-poster.jpg" width="300" alt="Watch the full run, side view"></a> |
