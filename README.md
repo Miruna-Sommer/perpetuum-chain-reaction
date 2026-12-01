@@ -17,7 +17,7 @@ Am construit această mașinărie Rube Goldberg, controlată de Arduino, la **Pe
 
 https://github.com/user-attachments/assets/01b3f61f-cf66-4047-982a-133af6895fe5
 
-**Din lateral:** bila mare coboară prin cutie, ridică prin balansare cartonul și eliberează bila mică, care pornește spre dominouri.
+**Din lateral:** bila mare cade prin gaura din cutie pe cartonul-balanță, îl ridică și eliberează bila mică, care pornește spre dominouri.
 
 https://github.com/user-attachments/assets/08b06c8f-bc28-442b-8333-a4518791761a
 
@@ -28,7 +28,7 @@ https://github.com/user-attachments/assets/08b06c8f-bc28-442b-8333-a4518791761a
 ```mermaid
 flowchart LR
     A["Mâna lângă<br/>senzorul ultrasonic"] --> B["Servomotorul<br/>ridică bariera"]
-    B --> C["Bila mare coboară prin cutie<br/>și ridică opritorul bilei mici"]
+    B --> C["Bila mare cade pe balanța de carton<br/>și eliberează bila mică"]
     C --> C2["Bila mică împinge<br/>dominourile"]
     C2 --> D["Ultimul domino cade<br/>pe fotorezistor"]
     D --> E["Mașinuța pornește<br/>și dărâmă zidul"]
@@ -40,7 +40,7 @@ Mașinăria alternează etape **electronice**, comandate de Arduino, cu etape **
 | Etapă | Tip | Declanșator | Rezultat |
 |:---:|:---:|---|---|
 | 1 | electronică | mâna, la 10 cm sau mai aproape | bariera se ridică, bila mare pleacă |
-| 2 | mecanică | bila mare apasă balanța de carton | bila mică este eliberată |
+| 2 | mecanică | bila mare cade pe balanța de carton | bila mică este eliberată |
 | 3 | mecanică | bila mică | dominourile cad, ultimul acoperă fotorezistorul |
 | 4 | electronică | lumină scăzută timp de 300 ms | mașinuța merge 600 ms și dărâmă zidul |
 | 5 | electronică | oprirea mașinuței | LED-ul clipește, buzzer-ul redă explozia |
@@ -51,7 +51,7 @@ Senzorul ultrasonic HC-SR04 stă pe un bol alb întors, lângă cutie, și măso
 
 ### Etapa 2 · Cele două bile
 
-Bila mare intră în cutie și coboară pe rampele de carton. Pe drum, apasă pe un carton care funcționează ca o **balanță**: când un capăt coboară, celălalt se ridică și eliberează o bilă mică, ținută până atunci pe o pantă.
+Odată eliberată de barieră, bila mare cade printr-o gaură în interiorul cutiei, direct pe un carton care funcționează ca o **balanță**. Sub greutatea bilei, un capăt al cartonului coboară, iar celălalt se ridică și eliberează o bilă mică, ținută până atunci pe o pantă.
 
 ### Etapa 3 · Dominourile
 
@@ -80,7 +80,7 @@ LED-ul primit de la sponsorul Hisense clipește de 4 ori, buzzer-ul redă un sun
 | Motor DC + driver L298N | mișcă mașinuța |
 | LED Hisense, pe al doilea canal al L298N | efectul de lumină de la final |
 | Buzzer | sunetul de explozie |
-| Carton, două bile, dominouri, bucăți de lemn | cutia cu rampe, balanța, traseul și zidul |
+| Carton, două bile, dominouri, bucăți de lemn | cutia, balanța, pantele, traseul și zidul |
 
 ### Conexiuni
 
@@ -240,7 +240,7 @@ Multe fire, un singur Arduino și doar 8 ore. Au apărut probleme atât la conex
 <td width="50%"><img src="media/photos/top-view.jpg" alt="Vedere de sus"></td>
 </tr>
 <tr>
-<td><b>Interiorul cutiei.</b> Bila mare iese de după barieră și coboară pe rampele de carton. Pe drum, ridică prin balansare cartonul care ține bila mică.</td>
+<td><b>Interiorul cutiei.</b> Eliberată de barieră, bila mare cade prin gaură pe cartonul-balanță. Cartonul se înclină și eliberează bila mică, ce coboară spre dominouri.</td>
 <td><b>Vedere de sus.</b> Cutia și dominourile în stânga, electronica la mijloc, mașinuța și zidul în dreapta.</td>
 </tr>
 <tr>
