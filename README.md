@@ -1,21 +1,13 @@
 # Mașinărie cu reacție în lanț
 
-**Perpetuum 2026** · Politehnica București · mașinărie Rube Goldberg controlată de Arduino · construită în 8 ore · **locul 6 din 20 de echipe**
+Am construit această mașinărie Rube Goldberg, controlată de Arduino, la **Perpetuum 2026**, competiția de inginerie de la Politehnica București. Totul pornește când cineva apropie mâna de un senzor. De acolo, fiecare etapă o declanșează pe următoarea: o barieră se ridică, o bilă mare eliberează o bilă mică, dominourile cad peste un senzor de lumină, o mașinuță dărâmă un zid, iar la final un LED clipește și un buzzer redă un sunet de explozie.
 
-<img src="media/photos/machine.jpg" alt="Mașinăria terminată" width="540">
+- **Rezultat:** locul 6 din 20 de echipe
+- **Timp de lucru:** 8 ore
+- **Echipa M&Ms:** Miruna Sommer, Monica Manea, Melisa Iliescu
+- **Tehnologii:** Arduino Uno, C++, senzor ultrasonic, fotorezistor, servomotor, motor DC cu driver L298N
 
-Am construit această mașinărie de la zero, în doar **8 ore**, la **Perpetuum 2026**, competiția de inginerie de la Politehnica București. Cerința a fost o mașinărie cu reacție în lanț de tip Rube Goldberg, controlată de o placă Arduino. Cu proiectul nostru am obținut **locul 6 din 20 de echipe**.
-
-Totul pornește când cineva apropie mâna de un senzor. De acolo, fiecare etapă o declanșează pe următoarea: o barieră se ridică, o bilă mare eliberează o bilă mică, dominourile cad peste un senzor de lumină, o mașinuță dărâmă un zid, iar la final un LED clipește și un buzzer redă un sunet de explozie.
-
-| | |
-|---|---|
-| **Competiție** | Perpetuum 2026, Politehnica București |
-| **Timp de lucru** | 8 ore |
-| **Rezultat** | locul 6 din 20 de echipe |
-| **Echipa M&Ms** | Miruna Sommer, Monica Manea, Melisa Iliescu |
-| **Tehnologii** | Arduino Uno, C++, senzor ultrasonic, fotorezistor, servomotor, motor DC cu driver L298N |
-| **Ce am făcut** | construcția mecanică, montajul electronic și programul |
+<img src="media/photos/machine-cover.jpg" alt="Mașinăria terminată" width="460">
 
 ## Demo
 
@@ -41,23 +33,15 @@ flowchart LR
 
 Mașinăria combină etape **mecanice**, care funcționează doar prin gravitație și contact, cu etape **electronice**, controlate de Arduino.
 
-| Etapă | Tip | Ce se întâmplă | Ce o declanșează |
-|---|---|---|---|
-| 1. Pornirea | electronică | servomotorul ridică bariera timp de 1,5 s, iar bila mare pleacă | mâna ajunge la 10 cm sau mai aproape de senzorul ultrasonic |
-| 2. Cele două bile | mecanică | bila mare coboară pe rampele din cutie și eliberează bila mică | bila mare apasă pe un carton care se balansează |
-| 3. Dominourile | mecanică | bila mică iese din cutie și împinge șirul de dominouri | bila mică |
-| 4. Mașinuța | electronică | motorul DC pornește, iar mașinuța merge 600 ms și dărâmă zidul | ultimul domino acoperă fotorezistorul |
-| 5. Finalul | electronică | LED-ul clipește de 4 ori, buzzer-ul redă explozia, LED-ul rămâne aprins | mașinuța s-a oprit |
+**Etapa 1. Pornirea** *(electronică)*. Senzorul ultrasonic HC-SR04 stă pe un bol alb întors, lângă cutie. Când mâna ajunge la 10 cm sau mai aproape, servomotorul ridică bariera din vârful cutiei, o ține deschisă 1,5 secunde și o închide la loc. În acest timp, bila mare pleacă.
 
-**Etapa 1. Pornirea.** Senzorul ultrasonic HC-SR04 stă pe un bol alb întors, lângă cutie. Când mâna ajunge la 10 cm sau mai aproape, servomotorul ridică bariera din vârful cutiei, o ține deschisă 1,5 secunde și o închide la loc. În acest timp, bila mare pleacă.
+**Etapa 2. Cele două bile** *(mecanică)*. Bila mare intră în cutie și coboară pe rampele de carton. Pe drum, apasă pe un carton care funcționează ca o balanță: când un capăt coboară, celălalt se ridică și eliberează o bilă mică, ținută până atunci pe o pantă.
 
-**Etapa 2. Cele două bile.** Bila mare intră în cutie și coboară pe rampele de carton. Pe drum, apasă pe un carton care funcționează ca o balanță: când un capăt coboară, celălalt se ridică și eliberează o bilă mică, ținută până atunci pe o pantă.
+**Etapa 3. Dominourile** *(mecanică)*. Bila mică iese din cutie pe rampa din față și împinge șirul de dominouri. Ultimul domino cade peste fotorezistor și îl acoperă.
 
-**Etapa 3. Dominourile.** Bila mică iese din cutie pe rampa din față și împinge șirul de dominouri. Ultimul domino cade peste fotorezistor și îl acoperă.
+**Etapa 4. Mașinuța** *(electronică)*. Arduino-ul detectează că lumina a scăzut și pornește motorul DC prin driverul L298N. Mașinuța merge înainte 600 ms și dărâmă zidul din bucăți de lemn.
 
-**Etapa 4. Mașinuța.** Arduino-ul detectează că lumina a scăzut și pornește motorul DC prin driverul L298N. Mașinuța merge înainte 600 ms și dărâmă zidul din bucăți de lemn.
-
-**Etapa 5. Finalul.** LED-ul primit de la sponsorul Hisense clipește de 4 ori, buzzer-ul redă un sunet de „explozie” care coboară din ascuțit în grav, iar la sfârșit LED-ul rămâne aprins.
+**Etapa 5. Finalul** *(electronică)*. LED-ul primit de la sponsorul Hisense clipește de 4 ori, buzzer-ul redă un sunet de „explozie” care coboară din ascuțit în grav, iar la sfârșit LED-ul rămâne aprins.
 
 ## Componente și conexiuni
 
@@ -91,17 +75,12 @@ Codul complet este în [`chain_reaction/chain_reaction.ino`](chain_reaction/chai
 
 Programul rulează **o singură dată**, etapă cu etapă. Nu trece la etapa următoare până nu are loc evenimentul așteptat, așa că nicio etapă nu poate fi sărită. La final rămâne oprit până la apăsarea butonului RESET.
 
-```mermaid
-flowchart TD
-    S["setup()<br/>bariera închisă, pauză 2 s,<br/>măsurarea luminii normale"] --> L1
-    L1{"distanța ≤ 10 cm?"} -- nu --> L1
-    L1 -- da --> B["deschide bariera 1,5 s"]
-    B --> L2{"fotorezistor acoperit<br/>cel puțin 300 ms?"}
-    L2 -- nu --> L2
-    L2 -- da --> M["mașinuța merge 600 ms"]
-    M --> F["LED-ul clipește + sunet,<br/>apoi LED-ul rămâne aprins"]
-    F --> END["așteaptă RESET"]
-```
+1. `setup()`: închide bariera, face o pauză de 2 secunde și măsoară lumina normală.
+2. Așteaptă până când distanța măsurată de senzorul ultrasonic ajunge la 10 cm sau mai puțin.
+3. Deschide bariera pentru 1,5 secunde.
+4. Așteaptă până când fotorezistorul este acoperit cel puțin 300 ms.
+5. Pornește mașinuța pentru 600 ms.
+6. Rulează secvența finală de lumină și sunet, apoi așteaptă RESET.
 
 Programul afișează fiecare etapă în Serial Monitor (9600 baud), așa că se poate urmări în timp real unde a ajuns mașinăria.
 
