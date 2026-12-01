@@ -1,134 +1,154 @@
-# ⚙️ Chain-Reaction Machine — Perpetuum Hackathon 2026
+# Mașinărie cu reacție în lanț – Perpetuum Hackathon 2026
 
-> An Arduino-controlled Rube Goldberg machine, designed, wired and programmed by our team in **8 hours**.
-> **🏆 6th place out of 20 teams** — team **M&Ms**.
-
-![Arduino](https://img.shields.io/badge/Arduino-Uno-00979D?logo=arduino&logoColor=white)
-![C++](https://img.shields.io/badge/C++-Arduino-00599C?logo=cplusplus&logoColor=white)
-![Hackathon](https://img.shields.io/badge/Perpetuum%20Hackathon-2026-orange)
-![Result](https://img.shields.io/badge/result-6th%20%2F%2020%20teams-brightgreen)
+Proiectul echipei **M&Ms** (Miruna Sommer, Monica Manea, Melisa Iliescu) de la Perpetuum Hackathon 2026.
+Tema a fost o mașinărie tip Rube Goldberg: o singură acțiune la început, iar apoi fiecare etapă o pornește pe următoarea.
+Am avut **8 ore** să o construim, să facem montajul și să o programăm. Am ieșit pe **locul 6 din 20 de echipe**.
 
 <p align="center">
-  <img src="media/photos/machine.jpg" alt="The finished chain-reaction machine" width="560">
+  <img src="media/photos/machine.jpg" alt="Mașinăria terminată" width="520">
 </p>
 
-## 🎬 Demo
+## Demo
 
-### Front view — a hand starts the run
+**Din față:** apropii mâna de senzor și pornește totul.
 
 https://github.com/user-attachments/assets/01b3f61f-cf66-4047-982a-133af6895fe5
 
-### Side view — the ball rolling inside the tower
+**Din lateral:** se vede bila cum coboară pe rampele din interiorul cutiei.
 
 https://github.com/user-attachments/assets/08b06c8f-bc28-442b-8333-a4518791761a
 
----
-
-## 💡 The idea
-
-One wave of the hand starts the whole machine. After that, every step triggers the next one
-on its own — mechanical parts and sensors take turns — until the final "explosion" of light and sound.
+## Cum funcționează
 
 ```mermaid
 flowchart LR
-    A["✋ Hand near the<br/>ultrasonic sensor"] --> B["🚧 Servo opens<br/>the barrier"]
-    B --> C["⚪ Ball rolls down<br/>and hits the dominoes"]
-    C --> D["🁢 Last domino falls<br/>on the photoresistor"]
-    D --> E["🚗 DC-motor car<br/>knocks down the wall"]
-    E --> F["💥 Hisense LED flashes +<br/>explosion sound"]
+    A["Mâna lângă<br/>senzorul ultrasonic"] --> B["Servomotorul<br/>ridică bariera"]
+    B --> C["Bila coboară pe rampe<br/>și împinge dominourile"]
+    C --> D["Ultimul domino cade<br/>pe fotorezistor"]
+    D --> E["Mașinuța pornește<br/>și dărâmă zidul"]
+    E --> F["LED-ul clipește<br/>+ sunet de explozie"]
 ```
 
-| # | Stage | Sensor / actuator | How the Arduino detects it |
-|---|-------|-------------------|----------------------------|
-| 1 | Hand opens the barrier | HC-SR04 ultrasonic sensor → servo | distance drops under **10 cm** |
-| 2 | Ball + domino run | photoresistor (LDR) | light falls under **50 %** of the value measured at start-up, for at least **300 ms** |
-| 3 | Car knocks down the wooden wall | DC motor through an **L298N** driver | drives forward for **600 ms**, then stops |
-| 4 | Grand finale | Hisense LED (through the L298N) + buzzer | 4 flashes, a 1-second falling "boom", then the light stays on |
+1. **Pornirea.** Senzorul ultrasonic HC-SR04 stă pe un bol întors, la înălțimea mâinii. Când mâna ajunge la mai puțin de 10 cm, servomotorul ridică bariera de sus timp de 1,5 secunde și bila pleacă.
+2. **Bila și dominourile.** Bila coboară prin cutie pe niște rampe de carton în zig-zag, iese pe jos și împinge șirul de dominouri. Ultimul domino cade peste fotorezistor și îl acoperă.
+3. **Mașinuța.** Arduino-ul vede că s-a întunecat și pornește motorul DC prin driverul L298N. Mașinuța merge înainte 600 ms și dărâmă zidul din bucăți de lemn.
+4. **Finalul.** LED-ul primit de la sponsorul Hisense clipește de 4 ori, buzzer-ul face un sunet de „explozie” care coboară din ascuțit în grav, iar la sfârșit LED-ul rămâne aprins.
 
-## 🔌 Hardware
+## Componente
 
-| Component | Role |
-|-----------|------|
-| Arduino Uno | controls every stage |
-| HC-SR04 ultrasonic sensor | detects the hand that starts the machine |
-| Servo motor | opens and closes the barrier that holds the ball |
-| Photoresistor (LDR) + resistor | "sees" the last domino falling on it |
-| DC motor + L298N motor driver | drives the car into the wall |
-| LED light from sponsor **Hisense** (second channel of the L298N) | final flashing effect |
-| Buzzer | explosion sound |
+| Componentă | La ce folosește |
+|---|---|
+| Arduino Uno | controlează toate etapele |
+| Senzor ultrasonic HC-SR04 | detectează mâna care pornește mașinăria |
+| Servomotor | ridică bariera care ține bila |
+| Fotorezistor + rezistență (divizor de tensiune) | simte când cade ultimul domino |
+| Motor DC + driver L298N | mișcă mașinuța |
+| LED Hisense, pe al doilea canal al L298N | efectul de lumină de la final |
+| Buzzer | sunetul de explozie |
 
-### Pin map
+Conexiunile la Arduino:
 
-| Pin | Connected to |
-|-----|--------------|
-| D2 | HC-SR04 `TRIG` |
-| D3 | HC-SR04 `ECHO` |
-| D5 | Servo signal |
-| A0 | Photoresistor (voltage divider) |
-| D9, D4 | L298N `IN1`, `IN2` — car direction |
-| D11 (PWM) | L298N `ENA` — car speed |
-| D6 | L298N `IN3` — Hisense LED |
-| A3 | Buzzer |
+| Pin | Conectat la |
+|---|---|
+| D2 / D3 | HC-SR04 `TRIG` / `ECHO` |
+| D5 | semnalul servomotorului |
+| A0 | fotorezistorul |
+| D9 / D4 | L298N `IN1` / `IN2` (sensul motorului) |
+| D11 (PWM) | L298N `ENA` (viteza motorului) |
+| D6 | L298N `IN3` (LED-ul) |
+| A3 | buzzer |
 
-## 🧠 How the code works
+## Codul
 
-The full sketch is in [`chain_reaction/chain_reaction.ino`](chain_reaction/chain_reaction.ino).
-The program runs **once**, stage by stage, then waits for RESET.
+Tot programul e în [`chain_reaction/chain_reaction.ino`](chain_reaction/chain_reaction.ino).
+Rulează o singură dată, etapă cu etapă, iar pentru încă o rulare se apasă RESET.
+Programul nu trece la etapa următoare până nu se întâmplă evenimentul așteptat (mâna, apoi dominoul căzut), așa că nu se poate sări peste niciun pas.
 
-- **Self-calibrating light sensor.** At start-up the Arduino averages 10 photoresistor readings
-  to learn the room's normal light. A domino counts as "fallen" only when the light drops under
-  half of that value — so the machine works in any room, without re-tuning.
-- **No false triggers.** The darkness has to last **300 ms** in a row; a passing shadow or
-  a hand moving over the sensor resets the timer.
-- **Reliable car start.** The motor gets a short kick (PWM 150 for 30 ms) to overcome friction,
-  then slows to cruising speed (PWM 75), so it hits the wall without flying off the track.
-- **Sound without a library.** The explosion is a frequency sweep from 2000 Hz down to 200 Hz,
-  generated by toggling the buzzer pin directly.
-- **Ultrasonic timeout.** `pulseIn` has a 30 ms timeout, so a missing echo can't freeze the program.
+### Senzorul de lumină se calibrează singur
 
-All the tuning values are grouped at the top of the file:
+Un prag fix pentru fotorezistor ar fi depins de cât de luminoasă e camera.
+De aceea, la pornire, Arduino-ul face media a 10 citiri și ține minte cât de luminos e „normal”.
+Dominoul e considerat căzut când lumina scade sub **jumătate** din valoarea asta:
 
 ```cpp
-const int BARIERA_INCHIS  = 0;    // barrier closed (servo angle)
-const int BARIERA_DESCHIS = 90;   // barrier open
-const int DISTANTA_MANA_CM = 10;  // hand distance that starts the machine
-const int PROCENT_INTUNERIC = 50; // % of normal light that means "domino fell"
-const int VITEZA = 75;            // car speed (PWM 0–255)
-const unsigned long DRUM_MS = 600;// how long the car drives
+int prag = (long)luminaNormala * PROCENT_INTUNERIC / 100;
 ```
 
-## ▶️ Running it
+### Fără declanșări false
 
-1. Open `chain_reaction/chain_reaction.ino` in the **Arduino IDE** (the `Servo` library is built in).
-2. Select **Arduino Uno**, upload.
-3. Open the Serial Monitor at **9600 baud** — it prints each stage as it happens.
-4. Wait 2 seconds for the light calibration, place the ball, then bring your hand close to the sensor.
-5. Press **RESET** for another run.
+O umbră sau o mână care trece pe deasupra ar putea porni mașinuța prea devreme.
+De aceea senzorul trebuie să fie acoperit **cel puțin 300 ms la rând**. Dacă se luminează între timp, cronometrul o ia de la zero:
 
-## 🛠️ Challenges during the 8 hours
+```cpp
+if (citesteLumina() < prag) {
+  if (acoperitDeLa == 0) acoperitDeLa = millis();
+  if (millis() - acoperitDeLa >= 300) break;   // dominoul chiar a căzut
+} else {
+  acoperitDeLa = 0;                             // a fost doar o umbră
+}
+```
 
-- **Timing between mechanical stages** — servo angles, car speed and drive time had to be
-  tuned until each step reliably triggered the next one (hence all the constants at the top of the sketch).
-- **Wiring and debugging under pressure** — we found and fixed wiring and code problems
-  against the clock.
-- **Sensor calibration** — instead of a hard-coded threshold, the light level is measured
-  at start-up, so the machine doesn't depend on the room's lighting.
+### Pornirea mașinuței
 
-## 📸 Gallery
+Un motor DC are nevoie de mai multă putere ca să pornească decât ca să meargă. Dacă mergea prea repede, mașinuța ar fi putut ieși de pe traseu.
+Așa că motorul primește întâi un impuls scurt (PWM 150 timp de 30 ms), apoi viteza scade la PWM 75.
 
-| | |
-|:---:|:---:|
-| <img src="media/photos/inside.jpg" width="400"> | <img src="media/photos/top-view.jpg" width="400"> |
-| **Inside the tower** — the ball comes out of the servo gate and rolls down zig-zag cardboard ramps onto the dominoes | **Top view** — tower and dominoes on the left, electronics in the middle, the car and the wooden wall on the right |
-| <img src="media/photos/electronics.jpg" width="400"> | <img src="media/photos/after-run.jpg" width="400"> |
-| **The electronics** — Arduino Uno, L298N driver and breadboard; the ultrasonic sensor sits on an upturned bowl at hand height | **After a run** — dominoes down, wall knocked over |
+### Sunetul de explozie
 
-## 👥 Team
+Nu am folosit nicio bibliotecă pentru sunet. Pinul buzzer-ului e pornit și oprit manual, iar frecvența scade de la 2000 Hz la 200 Hz.
+Așa iese un sunet care coboară, ca o explozie, cam într-o secundă.
 
-Built at **Perpetuum Hackathon 2026** by team **M&Ms**:
+### Alte detalii
 
-- **Miruna Maria Sommer** — [GitHub](https://github.com/Miruna-Sommer) · [LinkedIn](https://www.linkedin.com/in/miruna-sommer-007601444/)
+- `pulseIn` are un timeout de 30 ms, ca programul să nu rămână blocat dacă senzorul ultrasonic nu primește ecoul.
+- Toate valorile pe care le-am ajustat în timpul testelor sunt sus în fișier, ca să le putem schimba repede:
+
+```cpp
+const int BARIERA_INCHIS  = 0;      // unghiul servomotorului cu bariera închisă
+const int BARIERA_DESCHIS = 90;     // unghiul cu bariera deschisă
+const int DISTANTA_MANA_CM = 10;    // de la ce distanță pornește
+const int PROCENT_INTUNERIC = 50;   // sub ce procent din lumina normală a căzut dominoul
+const int VITEZA = 75;              // viteza mașinuței (PWM 0–255)
+const unsigned long DRUM_MS = 600;  // cât timp merge mașinuța
+```
+
+## Cum îl rulezi
+
+1. Deschide `chain_reaction/chain_reaction.ino` în Arduino IDE (biblioteca `Servo` e deja inclusă).
+2. Alege placa Arduino Uno și încarcă programul.
+3. Deschide Serial Monitor la 9600 baud. Acolo se vede fiecare etapă pe rând.
+4. Așteaptă 2 secunde pentru calibrarea luminii, pune bila sus și apropie mâna de senzor.
+
+## Ce a fost greu
+
+- **Sincronizarea etapelor.** Partea mecanică nu face niciodată exact același lucru de două ori, așa că unghiul barierei, viteza și timpul mașinuței au trebuit ajustate până când fiecare pas a pornit sigur pe următorul.
+- **Montajul.** Multe fire, un singur Arduino și puțin timp. Au fost probleme și la conexiuni, și în cod, pe care a trebuit să le găsim și să le reparăm din mers.
+
+## Poze
+
+<table>
+<tr>
+<td width="50%"><img src="media/photos/inside.jpg" alt="Interiorul cutiei"></td>
+<td width="50%"><img src="media/photos/top-view.jpg" alt="Vedere de sus"></td>
+</tr>
+<tr>
+<td>Interiorul cutiei: bila iese de după barieră și coboară pe rampele de carton până la dominouri.</td>
+<td>Vedere de sus: cutia și dominourile în stânga, electronica la mijloc, mașinuța și zidul în dreapta.</td>
+</tr>
+<tr>
+<td><img src="media/photos/electronics.jpg" alt="Electronica"></td>
+<td><img src="media/photos/after-run.jpg" alt="După rulare"></td>
+</tr>
+<tr>
+<td>Electronica: Arduino Uno, driverul L298N și breadboard-ul. Senzorul ultrasonic e pe bolul alb.</td>
+<td>După o rulare: dominourile au căzut și zidul e dărâmat.</td>
+</tr>
+</table>
+
+## Echipa
+
+- **Miruna Maria Sommer** · [GitHub](https://github.com/Miruna-Sommer) · [LinkedIn](https://www.linkedin.com/in/miruna-sommer-007601444/)
 - **Monica Manea**
 - **Melisa Iliescu**
 
-Thanks to **Hisense**, the hackathon sponsor, for the LED used in the finale.
+Mulțumim sponsorului **Hisense** pentru LED-ul de la final.
