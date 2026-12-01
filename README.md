@@ -121,7 +121,11 @@ const unsigned long DRUM_MS = 600;  // cât timp merge mașinuța
 1. Deschide `chain_reaction/chain_reaction.ino` în Arduino IDE (biblioteca `Servo` e deja inclusă).
 2. Alege placa Arduino Uno și încarcă programul.
 3. Deschide Serial Monitor la 9600 baud. Acolo se vede fiecare etapă pe rând.
-4. Așteaptă 2 secunde pentru calibrarea luminii, pune bila mare sus, bila mică la locul ei din cutie și apropie mâna de senzor.
+4. Pregătește traseul: bila mare sus, în spatele barierei, bila mică pe panta ei din cutie, dominourile în șir, mașinuța la start și zidul refăcut. Fotorezistorul trebuie să rămână descoperit.
+5. Apasă RESET și așteaptă 2 secunde, cât Arduino-ul măsoară lumina normală.
+6. Apropie mâna de senzor.
+
+Pentru încă o rulare, pune totul la loc și reia de la pasul 4.
 
 ## Ce a fost greu
 
