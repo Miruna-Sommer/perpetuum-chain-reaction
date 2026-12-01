@@ -122,7 +122,7 @@ const unsigned long DRUM_MS = 600;  // cât timp merge mașinuța
 ## Ce a fost greu
 
 - **Sincronizarea etapelor.** Partea mecanică nu face niciodată exact același lucru de două ori, așa că unghiul barierei, viteza și timpul mașinuței au trebuit ajustate până când fiecare pas a pornit sigur pe următorul.
-- **Mașinuța.** Cel mai greu a fost să o facem să meargă cât de cât drept. Nu prea puteam controla direcția în care pleca, așa că a durat mult până am ajuns să lovească zidul de fiecare dată. De asta, în varianta finală, merge încet (PWM 75) și doar 600 ms: cu cât drumul e mai scurt și mai lent, cu atât deviază mai puțin până la zid.
+- **Mașinuța.** Cel mai greu a fost să o facem să meargă cât de cât drept. Nu prea puteam controla direcția în care pleca, așa că a durat mult până am ajuns să lovească zidul de fiecare dată. Direcția i-o dădea bățul roșu prins de ea, pe care l-am tot ajustat, dar era foarte sensibil: o mică îndoire o trimitea în altă parte. Până la urmă am mutat zidul mai aproape, iar în cod am lăsat-o să meargă încet (PWM 75) și doar 600 ms. Cu cât drumul e mai scurt și mai lent, cu atât deviază mai puțin până la zid.
 - **Montajul.** Multe fire, un singur Arduino și puțin timp. Au fost probleme și la conexiuni, și în cod, pe care a trebuit să le găsim și să le reparăm din mers.
 
 ## Poze
