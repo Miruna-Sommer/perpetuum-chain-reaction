@@ -5,9 +5,11 @@ Am construit această mașinărie Rube Goldberg, controlată de Arduino, la **Pe
 - **Rezultat:** locul 6 din 20 de echipe
 - **Timp de lucru:** 8 ore
 - **Echipa M&Ms:** Miruna Sommer, Monica Manea, Melisa Iliescu
-- **Tehnologii:** Arduino Uno, C++, senzor ultrasonic, fotorezistor, servomotor, motor DC cu driver L298N
+- **Tehnologii:** Arduino Uno, C++, senzor ultrasonic HC-SR04, fotorezistor, servomotor, motor DC cu driver L298N
 
 <img src="media/photos/machine-cover.jpg" alt="Mașinăria terminată" width="460">
+
+---
 
 ## Demo
 
@@ -15,9 +17,11 @@ Am construit această mașinărie Rube Goldberg, controlată de Arduino, la **Pe
 
 https://github.com/user-attachments/assets/01b3f61f-cf66-4047-982a-133af6895fe5
 
-**Din lateral:** se vede cum bila mare coboară prin cutie, ridică prin balansare cartonul și eliberează bila mică, care pornește spre dominouri.
+**Din lateral:** bila mare coboară prin cutie, ridică prin balansare cartonul și eliberează bila mică, care pornește spre dominouri.
 
 https://github.com/user-attachments/assets/08b06c8f-bc28-442b-8333-a4518791761a
+
+---
 
 ## Cum funcționează
 
@@ -31,19 +35,41 @@ flowchart LR
     E --> F["LED-ul clipește<br/>+ sunet de explozie"]
 ```
 
-Mașinăria combină etape **mecanice**, care funcționează doar prin gravitație și contact, cu etape **electronice**, controlate de Arduino.
+Mașinăria alternează etape **electronice**, comandate de Arduino, cu etape **mecanice**, care funcționează doar prin gravitație și contact. Arduino-ul intervine la început, ca să pornească traseul, și spre final, ca să detecteze căderea dominourilor și să ducă reacția mai departe.
 
-**Etapa 1. Pornirea** *(electronică)*. Senzorul ultrasonic HC-SR04 stă pe un bol alb întors, lângă cutie. Când mâna ajunge la 10 cm sau mai aproape, servomotorul ridică bariera din vârful cutiei, o ține deschisă 1,5 secunde și o închide la loc. În acest timp, bila mare pleacă.
+| Etapă | Tip | Declanșator | Rezultat |
+|:---:|:---:|---|---|
+| 1 | electronică | mâna, la 10 cm sau mai aproape | bariera se ridică, bila mare pleacă |
+| 2 | mecanică | bila mare apasă balanța de carton | bila mică este eliberată |
+| 3 | mecanică | bila mică | dominourile cad, ultimul acoperă fotorezistorul |
+| 4 | electronică | lumină scăzută timp de 300 ms | mașinuța merge 600 ms și dărâmă zidul |
+| 5 | electronică | oprirea mașinuței | LED-ul clipește, buzzer-ul redă explozia |
 
-**Etapa 2. Cele două bile** *(mecanică)*. Bila mare intră în cutie și coboară pe rampele de carton. Pe drum, apasă pe un carton care funcționează ca o balanță: când un capăt coboară, celălalt se ridică și eliberează o bilă mică, ținută până atunci pe o pantă.
+### Etapa 1 · Pornirea
 
-**Etapa 3. Dominourile** *(mecanică)*. Bila mică iese din cutie pe rampa din față și împinge șirul de dominouri. Ultimul domino cade peste fotorezistor și îl acoperă.
+Senzorul ultrasonic HC-SR04 stă pe un bol alb întors, lângă cutie, și măsoară distanța la intervale de aproximativ 50 ms. Când mâna ajunge la **10 cm sau mai aproape**, servomotorul ridică bariera din vârful cutiei, o ține deschisă **1,5 secunde** și o închide la loc. În acest timp, bila mare pleacă.
 
-**Etapa 4. Mașinuța** *(electronică)*. Arduino-ul detectează că lumina a scăzut și pornește motorul DC prin driverul L298N. Mașinuța merge înainte 600 ms și dărâmă zidul din bucăți de lemn.
+### Etapa 2 · Cele două bile
 
-**Etapa 5. Finalul** *(electronică)*. LED-ul primit de la sponsorul Hisense clipește de 4 ori, buzzer-ul redă un sunet de „explozie” care coboară din ascuțit în grav, iar la sfârșit LED-ul rămâne aprins.
+Bila mare intră în cutie și coboară pe rampele de carton. Pe drum, apasă pe un carton care funcționează ca o **balanță**: când un capăt coboară, celălalt se ridică și eliberează o bilă mică, ținută până atunci pe o pantă.
 
-## Componente și conexiuni
+### Etapa 3 · Dominourile
+
+Bila mică iese din cutie pe rampa din față și împinge șirul de dominouri. Ultimul domino cade peste fotorezistor și îl acoperă.
+
+### Etapa 4 · Mașinuța
+
+Arduino-ul detectează că lumina a scăzut sub prag și pornește motorul DC prin driverul L298N. Mașinuța merge înainte **600 ms** și dărâmă zidul din bucăți de lemn.
+
+### Etapa 5 · Finalul
+
+LED-ul primit de la sponsorul Hisense clipește de 4 ori, buzzer-ul redă un sunet de „explozie” care coboară din ascuțit în grav, iar la sfârșit LED-ul rămâne aprins.
+
+---
+
+## Hardware
+
+### Componente
 
 | Componentă | Rol |
 |---|---|
@@ -54,7 +80,9 @@ Mașinăria combină etape **mecanice**, care funcționează doar prin gravitaț
 | Motor DC + driver L298N | mișcă mașinuța |
 | LED Hisense, pe al doilea canal al L298N | efectul de lumină de la final |
 | Buzzer | sunetul de explozie |
-| Carton, două bile, dominouri, bucăți de lemn | partea mecanică: cutia cu rampe, balanța, traseul și zidul |
+| Carton, două bile, dominouri, bucăți de lemn | cutia cu rampe, balanța, traseul și zidul |
+
+### Conexiuni
 
 | Pin Arduino | Conectat la | Rol |
 |---|---|---|
@@ -67,30 +95,49 @@ Mașinăria combină etape **mecanice**, care funcționează doar prin gravitaț
 | D6 | L298N `IN3` | aprinde LED-ul |
 | A3 | buzzer | sunetul |
 
-## Programul
+---
+
+## Software
 
 Codul complet este în [`chain_reaction/chain_reaction.ino`](chain_reaction/chain_reaction.ino).
 
-### Structura
+### Arhitectura programului
 
-Programul rulează **o singură dată**, etapă cu etapă. Nu trece la etapa următoare până nu are loc evenimentul așteptat, așa că nicio etapă nu poate fi sărită. La final rămâne oprit până la apăsarea butonului RESET.
+Programul rulează **o singură dată**, ca o secvență de etape. Fiecare etapă de așteptare este o buclă care nu se termină până nu are loc evenimentul așteptat, așa că nicio etapă nu poate fi sărită. După secvența finală, programul rămâne oprit până la apăsarea butonului RESET.
 
-1. `setup()`: închide bariera, face o pauză de 2 secunde și măsoară lumina normală.
-2. Așteaptă până când distanța măsurată de senzorul ultrasonic ajunge la 10 cm sau mai puțin.
-3. Deschide bariera pentru 1,5 secunde.
-4. Așteaptă până când fotorezistorul este acoperit cel puțin 300 ms.
-5. Pornește mașinuța pentru 600 ms.
-6. Rulează secvența finală de lumină și sunet, apoi așteaptă RESET.
+```mermaid
+flowchart TD
+    S["setup(): bariera închisă,<br/>pauză 2 s, măsurarea luminii normale"] --> L1{"distanța ≤ 10 cm?"}
+    L1 -- nu --> L1
+    L1 -- da --> B["deschide bariera 1,5 s"]
+    B --> L2{"fotorezistor acoperit<br/>cel puțin 300 ms?"}
+    L2 -- nu --> L2
+    L2 -- da --> M["mașinuța merge 600 ms"]
+    M --> F["LED-ul clipește + sunet,<br/>apoi LED-ul rămâne aprins"]
+    F --> END["așteaptă RESET"]
+```
 
 Programul afișează fiecare etapă în Serial Monitor (9600 baud), așa că se poate urmări în timp real unde a ajuns mașinăria.
 
+### Măsurarea distanței
+
+Arduino-ul trimite un impuls de 10 µs pe pinul `TRIG`, apoi măsoară cât timp stă pinul `ECHO` pe HIGH. Durata în microsecunde, împărțită la 58, dă distanța în centimetri. `pulseIn` are un timeout de 30 ms: dacă ecoul nu vine, funcția întoarce 999, iar programul nu rămâne blocat.
+
+```cpp
+long durata = pulseIn(PIN_ECHO, HIGH, 30000);
+if (durata == 0) return 999;   // niciun ecou
+return durata / 58;            // distanța în cm
+```
+
 ### Calibrarea automată a senzorului de lumină
 
-Un prag fix pentru fotorezistor ar fi depins de cât de luminoasă e sala. De aceea, la pornire, Arduino-ul face media a 10 citiri și reține nivelul de lumină „normal”. Dominoul este considerat căzut când lumina scade sub **jumătate** din această valoare:
+Un prag fix pentru fotorezistor ar fi depins de cât de luminoasă e sala. De aceea, la pornire, Arduino-ul face media a **10 citiri** și reține nivelul de lumină „normal”. Dominoul este considerat căzut când lumina scade sub **jumătate** din această valoare:
 
 ```cpp
 int prag = (long)luminaNormala * PROCENT_INTUNERIC / 100;   // PROCENT_INTUNERIC = 50
 ```
+
+Media a 10 citiri se folosește și în timpul funcționării, ca o singură citire cu zgomot să nu fie interpretată greșit.
 
 ### Protecția la declanșări false
 
@@ -107,22 +154,39 @@ if (citesteLumina() < prag) {
 
 ### Controlul mașinuței
 
-Un motor DC are nevoie de mai multă putere ca să pornească decât ca să meargă. În același timp, cu cât mașinuța mergea mai repede, cu atât devia mai tare de la direcție (vezi secțiunea Provocări). Soluția din cod:
+Un motor DC are nevoie de mai multă putere ca să pornească decât ca să meargă. În același timp, cu cât mașinuța mergea mai repede, cu atât devia mai tare de la direcție (vezi secțiunea Provocări). Soluția din cod are trei părți:
 
 1. un impuls scurt de pornire: PWM 150 timp de 30 ms;
-2. o viteză mică de deplasare: PWM 75;
+2. o viteză mică de deplasare: PWM 75 din 255;
 3. un drum scurt: motorul se oprește după 600 ms.
+
+```cpp
+digitalWrite(PIN_IN1, LOW);
+digitalWrite(PIN_IN2, HIGH);     // sensul de mers
+analogWrite(PIN_ENA, 150);       // impuls de pornire
+delay(30);
+analogWrite(PIN_ENA, VITEZA);    // viteza de deplasare (75)
+```
 
 ### Secvența finală
 
 | Pas | Durată | Ce face programul |
-|---|---|---|
+|:---:|---|---|
 | 1 | 0,5 s | pauză după oprirea mașinuței |
 | 2 | 1,2 s | LED-ul clipește de 4 ori (150 ms aprins, 150 ms stins) |
-| 3 | ~1 s | sunetul de explozie: frecvența scade de la 2000 Hz la 200 Hz |
+| 3 | aproximativ 1,1 s | sunetul de explozie |
 | 4 | până la RESET | LED-ul rămâne aprins |
 
-Sunetul este generat fără nicio bibliotecă: pinul buzzer-ului este comutat manual, cu o perioadă care crește treptat, ceea ce dă impresia unei explozii.
+Sunetul este generat fără nicio bibliotecă. Pinul buzzer-ului este comutat manual, iar frecvența coboară de la 2000 Hz la 220 Hz, în pași de 20 Hz. La fiecare pas se redau 10 perioade complete, așa că tonurile înalte durează puțin, iar cele joase mai mult, ceea ce dă impresia unei explozii care se stinge.
+
+```cpp
+for (int f = 2000; f > 200; f -= 20) {
+  for (int k = 0; k < 10; k++) {
+    digitalWrite(PIN_BUZZER, HIGH); delayMicroseconds(500000L / f);   // jumătate de perioadă
+    digitalWrite(PIN_BUZZER, LOW);  delayMicroseconds(500000L / f);
+  }
+}
+```
 
 ### Parametrii de reglaj
 
@@ -137,7 +201,7 @@ const int VITEZA = 75;              // viteza mașinuței (PWM 0–255)
 const unsigned long DRUM_MS = 600;  // cât timp merge mașinuța
 ```
 
-În plus, `pulseIn` are un timeout de 30 ms, ca programul să nu rămână blocat dacă senzorul ultrasonic nu primește ecoul.
+---
 
 ## Cum se rulează
 
@@ -150,13 +214,23 @@ const unsigned long DRUM_MS = 600;  // cât timp merge mașinuța
 
 Pentru încă o rulare, pune totul la loc și reia de la pasul 4.
 
+---
+
 ## Provocări
 
-**Mașinuța.** Cel mai greu a fost să o facem să meargă cât de cât drept. Nu prea puteam controla direcția în care pleca, așa că a durat mult până am ajuns să lovească zidul de fiecare dată. Direcția i-o dădea bățul roșu prins de ea, pe care l-am tot ajustat, dar era foarte sensibil: o mică îndoire o trimitea în altă parte. Până la urmă am mutat zidul mai aproape, iar în cod am lăsat-o să meargă încet (PWM 75) și doar 600 ms. Cu cât drumul e mai scurt și mai lent, cu atât deviază mai puțin până la zid.
+### Direcția mașinuței
 
-**Sincronizarea etapelor.** Partea mecanică nu se comportă niciodată exact la fel de două ori, așa că unghiul barierei, viteza și durata drumului mașinuței au trebuit ajustate până când fiecare etapă a pornit-o sigur pe următoarea.
+Cel mai greu a fost să o facem să meargă cât de cât drept. Nu prea puteam controla direcția în care pleca, așa că a durat mult până am ajuns să lovească zidul de fiecare dată. Direcția i-o dădea bățul roșu prins de ea, pe care l-am tot ajustat, dar era foarte sensibil: o mică îndoire o trimitea în altă parte. Până la urmă am mutat zidul mai aproape, iar în cod am lăsat-o să meargă încet (PWM 75) și doar 600 ms. Cu cât drumul e mai scurt și mai lent, cu atât deviază mai puțin până la zid.
 
-**Montajul sub presiunea timpului.** Multe fire, un singur Arduino și doar 8 ore. Au apărut probleme atât la conexiuni, cât și în cod, pe care a trebuit să le găsim și să le rezolvăm din mers.
+### Sincronizarea etapelor
+
+Partea mecanică nu se comportă niciodată exact la fel de două ori, așa că unghiul barierei, viteza și durata drumului mașinuței au trebuit ajustate până când fiecare etapă a pornit-o sigur pe următoarea.
+
+### Montajul sub presiunea timpului
+
+Multe fire, un singur Arduino și doar 8 ore. Au apărut probleme atât la conexiuni, cât și în cod, pe care a trebuit să le găsim și să le rezolvăm din mers.
+
+---
 
 ## Galerie
 
@@ -178,6 +252,8 @@ Pentru încă o rulare, pune totul la loc și reia de la pasul 4.
 <td><b>După o rulare.</b> Dominourile au căzut, iar zidul este dărâmat.</td>
 </tr>
 </table>
+
+---
 
 ## Structura proiectului
 
