@@ -14,10 +14,11 @@
 
 ## 🎬 Demo
 
+Click a picture to watch the full run (with sound 🔊).
+
 | Front view — a hand starts the run | Side view — the ball inside the tower |
 |:---:|:---:|
-| <img src="media/run-front.gif" width="300" alt="Full run, front view"> | <img src="media/run-side.gif" width="300" alt="Full run, side view"> |
-| [▶️ MP4 with sound](media/videos/run-front.mp4) | [▶️ MP4 with sound](media/videos/run-side.mp4) |
+| <a href="media/videos/run-front.mp4"><img src="media/run-front-poster.jpg" width="300" alt="Watch the full run, front view"></a> | <a href="media/videos/run-side.mp4"><img src="media/run-side-poster.jpg" width="300" alt="Watch the full run, side view"></a> |
 
 ---
 
