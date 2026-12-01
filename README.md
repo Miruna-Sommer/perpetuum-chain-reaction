@@ -14,9 +14,10 @@
 
 ## 🎬 Demo
 
-<!-- Add the final run video here, e.g. media/videos/final-run.mp4
-     (GitHub plays .mp4 files under 10 MB when you drag them into the README editor) -->
-_Video coming soon._
+| Front view — a hand starts the run | Side view — the ball inside the tower |
+|:---:|:---:|
+| <img src="media/run-front.gif" width="300" alt="Full run, front view"> | <img src="media/run-side.gif" width="300" alt="Full run, side view"> |
+| [▶️ MP4 with sound](media/videos/run-front.mp4) | [▶️ MP4 with sound](media/videos/run-side.mp4) |
 
 ---
 
