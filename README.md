@@ -4,7 +4,7 @@ Proiect realizat de echipa **M&Ms** (Miruna Sommer, Monica Manea, Melisa Iliescu
 Cerința a fost construirea unei mașinării cu reacție în lanț de tip Rube Goldberg, controlată de o placă Arduino, în **8 ore**.
 Am obținut **locul 6 din 20 de echipe**.
 
-Mașinăria pornește când cineva apropie mâna de un senzor ultrasonic. Un servomotor ridică o barieră și eliberează o bilă, care coboară pe rampe de carton și împinge un șir de dominouri.
+Mașinăria pornește când cineva apropie mâna de un senzor ultrasonic. Un servomotor ridică o barieră și eliberează o bilă mare, care intră în cutie și coboară pe rampe de carton. Jos, ea pune în mișcare o bilă mică, iar bila mică iese din cutie și împinge un șir de dominouri.
 Ultimul domino acoperă un fotorezistor, iar Arduino-ul pornește o mașinuță cu motor DC care dărâmă un zid din lemn. La final, un LED clipește și un buzzer redă un sunet de explozie.
 
 Am realizat construcția mecanică, montajul electronic și programul în C++.
@@ -19,7 +19,7 @@ Am realizat construcția mecanică, montajul electronic și programul în C++.
 
 https://github.com/user-attachments/assets/01b3f61f-cf66-4047-982a-133af6895fe5
 
-**Din lateral:** se vede bila cum coboară pe rampele din interiorul cutiei.
+**Din lateral:** se vede bila mare cum coboară pe rampele din interiorul cutiei.
 
 https://github.com/user-attachments/assets/08b06c8f-bc28-442b-8333-a4518791761a
 
@@ -28,14 +28,15 @@ https://github.com/user-attachments/assets/08b06c8f-bc28-442b-8333-a4518791761a
 ```mermaid
 flowchart LR
     A["Mâna lângă<br/>senzorul ultrasonic"] --> B["Servomotorul<br/>ridică bariera"]
-    B --> C["Bila coboară pe rampe<br/>și împinge dominourile"]
-    C --> D["Ultimul domino cade<br/>pe fotorezistor"]
+    B --> C["Bila mare coboară prin cutie<br/>și pornește bila mică"]
+    C --> C2["Bila mică împinge<br/>dominourile"]
+    C2 --> D["Ultimul domino cade<br/>pe fotorezistor"]
     D --> E["Mașinuța pornește<br/>și dărâmă zidul"]
     E --> F["LED-ul clipește<br/>+ sunet de explozie"]
 ```
 
-1. **Pornirea.** Senzorul ultrasonic HC-SR04 stă pe un bol întors, la înălțimea mâinii. Când mâna ajunge la mai puțin de 10 cm, servomotorul ridică bariera de sus timp de 1,5 secunde și bila pleacă.
-2. **Bila și dominourile.** Bila coboară prin cutie pe niște rampe de carton în zig-zag, iese pe jos și împinge șirul de dominouri. Ultimul domino cade peste fotorezistor și îl acoperă.
+1. **Pornirea.** Senzorul ultrasonic HC-SR04 stă pe un bol întors, la înălțimea mâinii. Când mâna ajunge la mai puțin de 10 cm, servomotorul ridică bariera de sus timp de 1,5 secunde și bila mare pleacă.
+2. **Cele două bile și dominourile.** Bila mare intră în cutie și coboară pe niște rampe de carton în zig-zag. Jos, ea pune în mișcare o bilă mică, care iese din cutie pe rampa din față și împinge șirul de dominouri. Ultimul domino cade peste fotorezistor și îl acoperă.
 3. **Mașinuța.** Arduino-ul vede că s-a întunecat și pornește motorul DC prin driverul L298N. Mașinuța merge înainte 600 ms și dărâmă zidul din bucăți de lemn.
 4. **Finalul.** LED-ul primit de la sponsorul Hisense clipește de 4 ori, buzzer-ul face un sunet de „explozie” care coboară din ascuțit în grav, iar la sfârșit LED-ul rămâne aprins.
 
@@ -45,7 +46,7 @@ flowchart LR
 |---|---|
 | Arduino Uno | controlează toate etapele |
 | Senzor ultrasonic HC-SR04 | detectează mâna care pornește mașinăria |
-| Servomotor | ridică bariera care ține bila |
+| Servomotor | ridică bariera care ține bila mare |
 | Fotorezistor + rezistență (divizor de tensiune) | simte când cade ultimul domino |
 | Motor DC + driver L298N | mișcă mașinuța |
 | LED Hisense, pe al doilea canal al L298N | efectul de lumină de la final |
@@ -122,7 +123,7 @@ const unsigned long DRUM_MS = 600;  // cât timp merge mașinuța
 1. Deschide `chain_reaction/chain_reaction.ino` în Arduino IDE (biblioteca `Servo` e deja inclusă).
 2. Alege placa Arduino Uno și încarcă programul.
 3. Deschide Serial Monitor la 9600 baud. Acolo se vede fiecare etapă pe rând.
-4. Așteaptă 2 secunde pentru calibrarea luminii, pune bila sus și apropie mâna de senzor.
+4. Așteaptă 2 secunde pentru calibrarea luminii, pune bila mare sus, bila mică la locul ei din cutie și apropie mâna de senzor.
 
 ## Ce a fost greu
 
@@ -138,7 +139,7 @@ const unsigned long DRUM_MS = 600;  // cât timp merge mașinuța
 <td width="50%"><img src="media/photos/top-view.jpg" alt="Vedere de sus"></td>
 </tr>
 <tr>
-<td>Interiorul cutiei: bila iese de după barieră și coboară pe rampele de carton până la dominouri.</td>
+<td>Interiorul cutiei: bila mare iese de după barieră și coboară pe rampele de carton până jos, unde pornește bila mică.</td>
 <td>Vedere de sus: cutia și dominourile în stânga, electronica la mijloc, mașinuța și zidul în dreapta.</td>
 </tr>
 <tr>
