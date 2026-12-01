@@ -90,7 +90,7 @@ if (citesteLumina() < prag) {
 
 ### Pornirea mașinuței
 
-Un motor DC are nevoie de mai multă putere ca să pornească decât ca să meargă. Dacă mergea prea repede, mașinuța ar fi putut ieși de pe traseu.
+Un motor DC are nevoie de mai multă putere ca să pornească decât ca să meargă. Pe de altă parte, cu cât mergea mai repede, cu atât devia mai tare de la direcție (vezi „Ce a fost greu”).
 Așa că motorul primește întâi un impuls scurt (PWM 150 timp de 30 ms), apoi viteza scade la PWM 75.
 
 ### Sunetul de explozie
@@ -122,6 +122,7 @@ const unsigned long DRUM_MS = 600;  // cât timp merge mașinuța
 ## Ce a fost greu
 
 - **Sincronizarea etapelor.** Partea mecanică nu face niciodată exact același lucru de două ori, așa că unghiul barierei, viteza și timpul mașinuței au trebuit ajustate până când fiecare pas a pornit sigur pe următorul.
+- **Mașinuța.** Cel mai greu a fost să o facem să meargă cât de cât drept. Nu prea puteam controla direcția în care pleca, așa că a durat mult până am ajuns să lovească zidul de fiecare dată. De asta, în varianta finală, merge încet (PWM 75) și doar 600 ms: cu cât drumul e mai scurt și mai lent, cu atât deviază mai puțin până la zid.
 - **Montajul.** Multe fire, un singur Arduino și puțin timp. Au fost probleme și la conexiuni, și în cod, pe care a trebuit să le găsim și să le reparăm din mers.
 
 ## Poze
