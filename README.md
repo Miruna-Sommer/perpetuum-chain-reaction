@@ -4,7 +4,7 @@ Proiect realizat de echipa **M&Ms** (Miruna Sommer, Monica Manea, Melisa Iliescu
 Cerința a fost construirea unei mașinării cu reacție în lanț de tip Rube Goldberg, controlată de o placă Arduino, în **8 ore**.
 Am obținut **locul 6 din 20 de echipe**.
 
-Mașinăria pornește când cineva apropie mâna de un senzor ultrasonic. Un servomotor ridică o barieră și eliberează o bilă mare, care intră în cutie și coboară pe rampe de carton. Jos, ea apasă pe un carton care se balansează și ridică opritorul unei bile mici. Bila mică se eliberează, coboară pe pantă, iese din cutie și împinge un șir de dominouri.
+Mașinăria pornește când cineva apropie mâna de un senzor ultrasonic. Un servomotor ridică o barieră și eliberează o bilă mare, care intră în cutie și coboară pe rampe de carton. Pe drum, ea apasă pe un carton care se balansează și ridică opritorul unei bile mici. Bila mică se eliberează, coboară pe pantă, iese din cutie și împinge un șir de dominouri.
 Ultimul domino acoperă un fotorezistor, iar Arduino-ul pornește o mașinuță cu motor DC care dărâmă un zid din lemn. La final, un LED clipește și un buzzer redă un sunet de explozie.
 
 Am realizat construcția mecanică, montajul electronic și programul în C++.
@@ -36,7 +36,7 @@ flowchart LR
 ```
 
 1. **Pornirea.** Senzorul ultrasonic HC-SR04 stă pe un bol întors, la înălțimea mâinii. Când mâna ajunge la mai puțin de 10 cm, servomotorul ridică bariera de sus timp de 1,5 secunde și bila mare pleacă.
-2. **Cele două bile și dominourile.** Bila mare intră în cutie și coboară pe niște rampe de carton în zig-zag. Jos, bila mare apasă pe un carton care funcționează ca o balanță: când un capăt coboară, celălalt se ridică și eliberează o bilă mică ținută pe o pantă. Bila mică iese din cutie pe rampa din față și împinge șirul de dominouri. Ultimul domino cade peste fotorezistor și îl acoperă.
+2. **Cele două bile și dominourile.** Bila mare intră în cutie și coboară pe niște rampe de carton în zig-zag. Pe drum, bila mare apasă pe un carton care funcționează ca o balanță: când un capăt coboară, celălalt se ridică și eliberează o bilă mică ținută pe o pantă. Bila mică iese din cutie pe rampa din față și împinge șirul de dominouri. Ultimul domino cade peste fotorezistor și îl acoperă.
 3. **Mașinuța.** Arduino-ul vede că s-a întunecat și pornește motorul DC prin driverul L298N. Mașinuța merge înainte 600 ms și dărâmă zidul din bucăți de lemn.
 4. **Finalul.** LED-ul primit de la sponsorul Hisense clipește de 4 ori, buzzer-ul face un sunet de „explozie” care coboară din ascuțit în grav, iar la sfârșit LED-ul rămâne aprins.
 
@@ -139,7 +139,7 @@ const unsigned long DRUM_MS = 600;  // cât timp merge mașinuța
 <td width="50%"><img src="media/photos/top-view.jpg" alt="Vedere de sus"></td>
 </tr>
 <tr>
-<td>Interiorul cutiei: bila mare iese de după barieră și coboară pe rampele de carton până jos, unde ridică prin balansare cartonul care ține bila mică.</td>
+<td>Interiorul cutiei: bila mare iese de după barieră și coboară pe rampele de carton. Pe drum, ridică prin balansare cartonul care ține bila mică.</td>
 <td>Vedere de sus: cutia și dominourile în stânga, electronica la mijloc, mașinuța și zidul în dreapta.</td>
 </tr>
 <tr>
