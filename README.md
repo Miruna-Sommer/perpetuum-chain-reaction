@@ -1,13 +1,8 @@
-<h1 align="center">Mașinărie cu reacție în lanț</h1>
+# Mașinărie cu reacție în lanț
 
-<p align="center">
-  <b>Perpetuum 2026</b> · Politehnica București<br>
-  Mașinărie Rube Goldberg controlată de Arduino · construită în 8 ore · <b>locul 6 din 20 de echipe</b>
-</p>
+**Perpetuum 2026** · Politehnica București · mașinărie Rube Goldberg controlată de Arduino · construită în 8 ore · **locul 6 din 20 de echipe**
 
-<p align="center">
-  <img src="media/photos/machine.jpg" alt="Mașinăria terminată" width="540">
-</p>
+<img src="media/photos/machine.jpg" alt="Mașinăria terminată" width="540">
 
 Am construit această mașinărie de la zero, în doar **8 ore**, la **Perpetuum 2026**, competiția de inginerie de la Politehnica București. Cerința a fost o mașinărie cu reacție în lanț de tip Rube Goldberg, controlată de o placă Arduino. Cu proiectul nostru am obținut **locul 6 din 20 de echipe**.
 
@@ -21,18 +16,6 @@ Totul pornește când cineva apropie mâna de un senzor. De acolo, fiecare etap�
 | **Echipa M&Ms** | Miruna Sommer, Monica Manea, Melisa Iliescu |
 | **Tehnologii** | Arduino Uno, C++, senzor ultrasonic, fotorezistor, servomotor, motor DC cu driver L298N |
 | **Ce am făcut** | construcția mecanică, montajul electronic și programul |
-
-## Cuprins
-
-1. [Demo](#demo)
-2. [Cum funcționează](#cum-funcționează)
-3. [Componente și conexiuni](#componente-și-conexiuni)
-4. [Programul](#programul)
-5. [Cum se rulează](#cum-se-rulează)
-6. [Provocări](#provocări)
-7. [Galerie](#galerie)
-8. [Structura proiectului](#structura-proiectului)
-9. [Echipa](#echipa)
 
 ## Demo
 
@@ -145,7 +128,7 @@ if (citesteLumina() < prag) {
 
 ### Controlul mașinuței
 
-Un motor DC are nevoie de mai multă putere ca să pornească decât ca să meargă. În același timp, cu cât mașinuța mergea mai repede, cu atât devia mai tare de la direcție (vezi [Provocări](#provocări)). Soluția din cod:
+Un motor DC are nevoie de mai multă putere ca să pornească decât ca să meargă. În același timp, cu cât mașinuța mergea mai repede, cu atât devia mai tare de la direcție (vezi secțiunea Provocări). Soluția din cod:
 
 1. un impuls scurt de pornire: PWM 150 timp de 30 ms;
 2. o viteză mică de deplasare: PWM 75;
