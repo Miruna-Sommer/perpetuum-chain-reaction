@@ -1,9 +1,13 @@
 # Mașinărie cu reacție în lanț – Perpetuum Hackathon 2026
 
-Proiectul echipei **M&Ms** (Miruna Sommer, Monica Manea, Melisa Iliescu) de la Perpetuum 2026, competiția de inginerie de la Politehnica București.
-Provocarea a fost să construim o mașinărie cu reacție în lanț de tip Rube Goldberg, controlată de un Arduino.
-La noi, reacția în lanț e o serie de provocări, fiecare pornind-o pe următoarea, până la explozia de la final.
-Am avut **8 ore** și am ieșit pe **locul 6 din 20 de echipe**.
+Proiect realizat de echipa **M&Ms** (Miruna Sommer, Monica Manea, Melisa Iliescu) la competiția **Perpetuum 2026**, de la Politehnica București.
+Cerința a fost construirea unei mașinării cu reacție în lanț de tip Rube Goldberg, controlată de o placă Arduino, în **8 ore**.
+Am obținut **locul 6 din 20 de echipe**.
+
+Mașinăria pornește când cineva apropie mâna de un senzor ultrasonic. Un servomotor ridică o barieră și eliberează o bilă, care coboară pe rampe de carton și împinge un șir de dominouri.
+Ultimul domino acoperă un fotorezistor, iar Arduino-ul pornește o mașinuță cu motor DC care dărâmă un zid din lemn. La final, un LED clipește și un buzzer redă un sunet de explozie.
+
+Am realizat construcția mecanică, montajul electronic și programul în C++.
 
 <p align="center">
   <img src="media/photos/machine.jpg" alt="Mașinăria terminată" width="520">
