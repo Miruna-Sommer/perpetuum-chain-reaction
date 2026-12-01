@@ -1,6 +1,6 @@
 # Mașinărie cu reacție în lanț – Perpetuum Hackathon 2026
 
-O mașinărie Rube Goldberg controlată de Arduino, construită de la zero în doar **8 ore** la **Perpetuum 2026**, competiția de inginerie de la Politehnica București. Cu ea am obținut **locul 6 din 20 de echipe**.
+Am construit această mașinărie Rube Goldberg, controlată de Arduino, de la zero și în doar **8 ore**, la **Perpetuum 2026**, competiția de inginerie de la Politehnica București. Cu ea am obținut **locul 6 din 20 de echipe**.
 
 Mașinăria pornește când cineva apropie mâna de un senzor ultrasonic. Un servomotor ridică o barieră și eliberează o bilă mare, care intră în cutie și coboară pe rampe de carton. Pe drum, ea apasă pe un carton care se balansează și ridică opritorul unei bile mici. Bila mică se eliberează, coboară pe pantă, iese din cutie și împinge un șir de dominouri.
 Ultimul domino acoperă un fotorezistor, iar Arduino-ul pornește o mașinuță cu motor DC care dărâmă un zid din lemn. La final, un LED clipește și un buzzer redă un sunet de explozie.
