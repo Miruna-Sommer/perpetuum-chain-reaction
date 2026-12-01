@@ -1,6 +1,6 @@
 # Mașinărie cu reacție în lanț
 
-Am construit această mașinărie Rube Goldberg, controlată de Arduino, la **Perpetuum 2026**, competiția de inginerie de la Politehnica București. Totul pornește când cineva apropie mâna de un senzor. De acolo, fiecare etapă o declanșează pe următoarea: o barieră se ridică, o bilă mare eliberează o bilă mică, dominourile cad peste un senzor de lumină, o mașinuță dărâmă un zid, iar la final un LED clipește și un buzzer redă un sunet de explozie.
+Am construit această mașinărie Rube Goldberg, controlată de Arduino, la **Perpetuum 2026**, competiția de inginerie de la Politehnica București. Totul pornește când cineva apropie mâna de un senzor. De acolo, fiecare etapă o declanșează pe următoarea: o barieră se ridică, o bilă mare eliberează o bilă mică, dominourile cad, iar ultimul acoperă un senzor de lumină, o mașinuță dărâmă un zid, iar la final un LED clipește și un buzzer redă un sunet de explozie.
 
 - **Rezultat:** locul 6 din 20 de echipe
 - **Timp de lucru:** 8 ore
@@ -17,7 +17,7 @@ Am construit această mașinărie Rube Goldberg, controlată de Arduino, la **Pe
 
 https://github.com/user-attachments/assets/01b3f61f-cf66-4047-982a-133af6895fe5
 
-**Din lateral:** bila mare cade prin gaura din cutie pe cartonul-balanță, îl ridică și eliberează bila mică, care pornește spre dominouri.
+**Din lateral:** bila mare cade prin gaura din cutie pe cartonul-balanță, care se înclină și eliberează bila mică, care pornește spre dominouri.
 
 https://github.com/user-attachments/assets/08b06c8f-bc28-442b-8333-a4518791761a
 
@@ -47,7 +47,7 @@ Mașinăria alternează etape **electronice**, comandate de Arduino, cu etape **
 
 ### Etapa 1 · Pornirea
 
-Senzorul ultrasonic HC-SR04 stă pe un bol alb întors, lângă cutie, și măsoară distanța la intervale de aproximativ 50 ms. Când mâna ajunge la **10 cm sau mai aproape**, servomotorul ridică bariera din vârful cutiei, o ține deschisă **1,5 secunde** și o închide la loc. În acest timp, bila mare pleacă.
+Senzorul ultrasonic HC-SR04 stă pe un bol alb întors, lângă cutie, și măsoară distanța de mai multe ori pe secundă. Când mâna ajunge la **10 cm sau mai aproape**, servomotorul ridică bariera din vârful cutiei, o ține deschisă **1,5 secunde** și o închide la loc. În acest timp, bila mare pleacă.
 
 ### Etapa 2 · Cele două bile
 
@@ -114,14 +114,14 @@ flowchart TD
     L2 -- nu --> L2
     L2 -- da --> M["mașinuța merge 600 ms"]
     M --> F["LED-ul clipește + sunet,<br/>apoi LED-ul rămâne aprins"]
-    F --> END["așteaptă RESET"]
+    F --> R["așteaptă RESET"]
 ```
 
 Programul afișează fiecare etapă în Serial Monitor (9600 baud), așa că se poate urmări în timp real unde a ajuns mașinăria.
 
 ### Măsurarea distanței
 
-Arduino-ul trimite un impuls de 10 µs pe pinul `TRIG`, apoi măsoară cât timp stă pinul `ECHO` pe HIGH. Durata în microsecunde, împărțită la 58, dă distanța în centimetri. `pulseIn` are un timeout de 30 ms: dacă ecoul nu vine, funcția întoarce 999, iar programul nu rămâne blocat.
+Arduino-ul trimite un impuls de 10 µs pe pinul `TRIG`, apoi măsoară cât timp stă pinul `ECHO` pe HIGH. Durata în microsecunde, împărțită la 58, dă distanța în centimetri. `pulseIn` are un timeout de 30 ms: dacă ecoul nu vine în acest timp, funcția de măsurare întoarce 999 (adică „nimic în apropiere”), iar programul nu rămâne blocat.
 
 ```cpp
 long durata = pulseIn(PIN_ECHO, HIGH, 30000);
