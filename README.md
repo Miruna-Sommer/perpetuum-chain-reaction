@@ -1,7 +1,7 @@
 # Mașinărie cu reacție în lanț – Perpetuum Hackathon 2026
 
 Proiectul echipei **M&Ms** (Miruna Sommer, Monica Manea, Melisa Iliescu) de la Perpetuum Hackathon 2026.
-Tema a fost o mașinărie tip Rube Goldberg: o singură acțiune la început, iar apoi fiecare etapă o pornește pe următoarea.
+Tema hackathonului a fost **Dr. Doom**. Noi am construit o mașinărie cu reacție în lanț: o singură acțiune la început, iar apoi fiecare etapă o pornește pe următoarea.
 Am avut **8 ore** să o construim, să facem montajul și să o programăm. Am ieșit pe **locul 6 din 20 de echipe**.
 
 <p align="center">
