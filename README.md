@@ -19,7 +19,7 @@ Am realizat construcția mecanică, montajul electronic și programul în C++.
 
 https://github.com/user-attachments/assets/01b3f61f-cf66-4047-982a-133af6895fe5
 
-**Din lateral:** se vede bila mare cum coboară pe rampele din interiorul cutiei.
+**Din lateral:** se vede cum bila mare coboară prin cutie, ridică prin balansare cartonul și eliberează bila mică, care pornește spre dominouri.
 
 https://github.com/user-attachments/assets/08b06c8f-bc28-442b-8333-a4518791761a
 
