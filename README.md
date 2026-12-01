@@ -36,7 +36,7 @@ flowchart LR
 ```
 
 1. **Pornirea.** Senzorul ultrasonic HC-SR04 stă pe un bol întors, la înălțimea mâinii. Când mâna ajunge la mai puțin de 10 cm, servomotorul ridică bariera de sus timp de 1,5 secunde și bila mare pleacă.
-2. **Cele două bile și dominourile.** Bila mare intră în cutie și coboară pe niște rampe de carton în zig-zag. Pe drum, bila mare apasă pe un carton care funcționează ca o balanță: când un capăt coboară, celălalt se ridică și eliberează o bilă mică ținută pe o pantă. Bila mică iese din cutie pe rampa din față și împinge șirul de dominouri. Ultimul domino cade peste fotorezistor și îl acoperă.
+2. **Cele două bile și dominourile.** Bila mare intră în cutie și coboară pe niște rampe de carton. Pe drum, bila mare apasă pe un carton care funcționează ca o balanță: când un capăt coboară, celălalt se ridică și eliberează o bilă mică ținută pe o pantă. Bila mică iese din cutie pe rampa din față și împinge șirul de dominouri. Ultimul domino cade peste fotorezistor și îl acoperă.
 3. **Mașinuța.** Arduino-ul vede că s-a întunecat și pornește motorul DC prin driverul L298N. Mașinuța merge înainte 600 ms și dărâmă zidul din bucăți de lemn.
 4. **Finalul.** LED-ul primit de la sponsorul Hisense clipește de 4 ori, buzzer-ul face un sunet de „explozie” care coboară din ascuțit în grav, iar la sfârșit LED-ul rămâne aprins.
 
